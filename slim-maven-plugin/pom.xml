@@ -45,17 +45,9 @@
       <scope>provided</scope>
     </dependency>
 
-    <!-- TODO: this is wrong -->
     <dependency>
       <groupId>org.apache.maven.plugins</groupId>
       <artifactId>maven-install-plugin</artifactId>
-      <type>maven-plugin</type>
-    </dependency>
-
-    <!-- TODO: this is wrong -->
-    <dependency>
-      <groupId>org.apache.maven.plugins</groupId>
-      <artifactId>maven-deploy-plugin</artifactId>
       <type>maven-plugin</type>
     </dependency>
 
