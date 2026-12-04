@@ -29,6 +29,21 @@ keeping both the commands *and* the "why" up to date as the process changes.
      release.
    - This requires the native toolchains for those generated clients to be installed locally (see the README for
      the Ubuntu package list: `libxml2-dev`, `mono-devel`, `gnustep`/`gnustep-devel`, `ruby`, `nodejs`, `php`).
+   - Each client module also needs a build property pointing at its toolchain, or its enforcer rule fails the
+     build: `gmcs.executable` (C#; Mono's `mcs` works), `gcc.executable`, `libxml.config.executable`
+     (`xml2-config`), `gnustep.config.executable` (`gnustep-config`), `php.executable`, `ruby.executable`,
+     `node.executable`. Set them in a `settings.xml` profile, or pass them as `-D` options, e.g.:
+     ```
+     mvn clean install -Penunciate-full-tests -Dgmcs.executable=/usr/bin/mcs -Dgcc.executable=/usr/bin/gcc \
+       -Dlibxml.config.executable=/usr/bin/xml2-config -Dgnustep.config.executable=/usr/bin/gnustep-config \
+       -Dphp.executable=/usr/bin/php -Druby.executable=/usr/bin/ruby -Dnode.executable=$(which node)
+     ```
+   - Check that the suite really ran: the client modules' serialization tests (`TestCSharpSerialization`,
+     `TestRubySerialization`, ...) should appear in the output, and the `full-api-edge-cases` example should start
+     a Tomcat container (`cargo:...:start`). Until 2.21.0 the client modules' profiles were activated only by the
+     `activate.full.tests` *property*, which a parent profile can't trigger, so `-Penunciate-full-tests` silently
+     ran just the basic suite (2.20.1 and earlier were released that way). Those profiles now share the
+     `enunciate-full-tests` id, so `-P` activates them directly.
 4. Commit the version bump and tag it, e.g. `git tag -a v2.0.0 -m "Version 2.0.0"`.
 5. Make sure your PGP key is published to https://keys.openpgp.org/ and that `gpg` can sign with it locally — the
    `release` Maven profile runs `maven-gpg-plugin` to sign every artifact during `mvn deploy`.

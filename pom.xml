@@ -68,50 +68,50 @@
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 
     <!--dependency versions-->
-    <ant.version>1.10.11</ant.version>
+    <ant.version>1.10.18</ant.version>
     <commons-configuration.version>2.15.1</commons-configuration.version>
-    <commons-lang.version>3.20.0</commons-lang.version>
-    <commons-collections.version>4.4</commons-collections.version>
-    <enforcer-api.version>3.2.1</enforcer-api.version>
+    <commons-lang.version>3.22.0</commons-lang.version>
+    <commons-collections.version>4.6.0</commons-collections.version>
+    <enforcer-api.version>3.7.0</enforcer-api.version>
     <flexmark.version>0.64.8</flexmark.version>
     <freemarker.version>2.3.35</freemarker.version>
-    <gwt.version>2.10.0</gwt.version>
-    <hamcrest.version>2.2</hamcrest.version>
-    <jackson2.version>2.22.4</jackson2.version>
-    <jackson3.version>3.2.4</jackson3.version>
-    <jackson-annotations.version>2.22</jackson-annotations.version>
-    <javassist.version>3.29.2-GA</javassist.version>
-    <jaxb-api.version>4.0.0</jaxb-api.version>
-    <jaxb-impl-glassfish.version>4.0.3</jaxb-impl-glassfish.version>
-    <jakarta-ws-api.version>4.0.0</jakarta-ws-api.version>
-    <jakarta-rs-api.version>3.1.0</jakarta-rs-api.version>
-    <jakarta-activation-api.version>2.1.2</jakarta-activation-api.version>
-    <jakarta-annotation-api.version>2.1.1</jakarta-annotation-api.version>
-    <jgrapht.version>1.5.1</jgrapht.version>
-    <jersey.version>3.1.3</jersey.version>
-    <joda-time.version>2.12.2</joda-time.version>
-    <joda-convert.version>2.2.2</joda-convert.version>
+    <gwt.version>2.13.1</gwt.version>
+    <hamcrest.version>3.0</hamcrest.version>
+    <jackson2.version>2.23.0</jackson2.version>
+    <jackson3.version>3.3.0</jackson3.version>
+    <jackson-annotations.version>2.23</jackson-annotations.version>
+    <javassist.version>3.33.0-GA</javassist.version>
+    <jaxb-api.version>4.0.5</jaxb-api.version>
+    <jaxb-impl-glassfish.version>4.0.9</jaxb-impl-glassfish.version>
+    <jakarta-ws-api.version>4.0.3</jakarta-ws-api.version>
+    <jakarta-rs-api.version>4.0.0</jakarta-rs-api.version>
+    <jakarta-activation-api.version>2.1.4</jakarta-activation-api.version>
+    <jakarta-annotation-api.version>3.0.0</jakarta-annotation-api.version>
+    <jgrapht.version>1.5.3</jgrapht.version>
+    <jersey.version>4.0.3</jersey.version>
+    <joda-time.version>2.15.1</joda-time.version>
+    <joda-convert.version>3.0.1</joda-convert.version>
     <jsr305.version>3.0.2</jsr305.version>
-    <junit.version>4.13.1</junit.version>
-    <lombok.version>1.18.30</lombok.version>
+    <junit.version>4.13.2</junit.version>
+    <lombok.version>1.18.48</lombok.version>
     <reflections.version>0.10.2</reflections.version>
     <guava.version>33.8.0-jre</guava.version>
-    <servlet-api.version>5.0.0</servlet-api.version>
+    <servlet-api.version>6.1.0</servlet-api.version>
     <spring-web.version>7.1.0</spring-web.version>
-    <swagger-annotations.version>1.6.9</swagger-annotations.version>
-    <jakarta-validation-api.version>3.0.2</jakarta-validation-api.version>
-    <mockito.version>5.6.0</mockito.version>
+    <swagger-annotations.version>1.6.17</swagger-annotations.version>
+    <jakarta-validation-api.version>3.1.1</jakarta-validation-api.version>
+    <mockito.version>5.25.0</mockito.version>
 
     <!--maven api versions-->
     <!--Also the Maven floor: drives the plugins' <prerequisites> and the enforcer's requireMavenVersion. Raised to
         3.9.0 (from 3.8.1) in 2.21.0, which is what lets maven-filtering go to 3.5.x (built against Maven 3.9).-->
     <maven-api.version>3.9.0</maven-api.version>
     <maven-filtering.version>3.5.1</maven-filtering.version>
-    <maven-reporting-api.version>4.0.0</maven-reporting-api.version>
+    <maven-reporting-api.version>4.1.0</maven-reporting-api.version>
     <maven-doxia-sink-api.version>2.2.0</maven-doxia-sink-api.version>
     <plexus-utils.version>3.6.1</plexus-utils.version>
-    <!--Keep in step with what maven-filtering declares (1.29 as of 3.5.1): this managed version wins mediation.-->
-    <plexus-interpolation.version>1.29</plexus-interpolation.version>
+    <!--At least what maven-filtering declares (1.29 as of 3.5.1): this managed version wins mediation.-->
+    <plexus-interpolation.version>1.30.0</plexus-interpolation.version>
 
     <!--plugin versions-->
     <echo-maven-plugin.version>2.1.0</echo-maven-plugin.version>
