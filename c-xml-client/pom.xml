@@ -111,7 +111,8 @@
 
   <profiles>
     <profile>
-      <id>full-c-tests</id>
+      <!--same id as the parent profile, so that -Penunciate-full-tests activates it too: property activation only sees -D/system properties, not the parent profile setting activate.full.tests-->
+      <id>enunciate-full-tests</id>
       <activation>
         <property>
           <name>activate.full.tests</name>

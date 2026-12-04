@@ -35,6 +35,10 @@ build. To run the full suite you need `libxml2-dev`, `mono-devel`, `gnustep`/`gn
 mvn clean install -Penunciate-full-tests
 ```
 
+The client modules also need build properties pointing at each toolchain (`gmcs.executable`, `gcc.executable`,
+`libxml.config.executable`, `gnustep.config.executable`, `php.executable`, `ruby.executable`, `node.executable`);
+see `release-procedure.md` step 3 for the full command, and `LOCAL_CONTEXT.md` for this machine's paths if present.
+
 The `deploy` and `release` lifecycle phases are gated by an enforcer rule that requires `enunciate-full-tests`
 to have been run — don't try to deploy/release without it.
 
