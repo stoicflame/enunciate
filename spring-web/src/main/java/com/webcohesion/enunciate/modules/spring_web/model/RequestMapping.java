@@ -35,7 +35,6 @@ import com.webcohesion.enunciate.modules.spring_web.model.util.ReturnWrappedDocC
 import com.webcohesion.enunciate.util.AnnotationUtils;
 import com.webcohesion.enunciate.util.JAXDocletUtil;
 import com.webcohesion.enunciate.util.TypeHintUtils;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -48,7 +47,6 @@ import javax.lang.model.element.VariableElement;
 import javax.lang.model.type.TypeMirror;
 import java.io.InputStream;
 import java.io.Reader;
-import java.lang.annotation.IncompleteAnnotationException;
 import java.util.*;
 import java.util.concurrent.Callable;
 import java.util.regex.Matcher;
@@ -485,20 +483,12 @@ public class RequestMapping extends DecoratedExecutableElement implements HasFac
     if (responseStatus == null) {
       return;
     }
-    HttpStatus code = responseStatus.value();
-    if (code == HttpStatus.INTERNAL_SERVER_ERROR) {
-      try {
-        code = responseStatus.code();
-      }
-      catch (IncompleteAnnotationException e) {
-        //fall through; 'responseStatus.code' was added in 4.2.
-      }
-    }
-    if (hasStatusCode(code.value())) {
+    int code = ResponseStatusCodes.getStatusCode(responseStatus);
+    if (hasStatusCode(code)) {
       return;
     }
     ResponseCode rc = new ResponseCode(this);
-    rc.setCode(code.value());
+    rc.setCode(code);
     String reason = responseStatus.reason();
     if (!reason.isEmpty()) {
       rc.setCondition(reason);

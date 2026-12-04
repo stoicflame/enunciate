@@ -23,6 +23,7 @@ public class RequestMappingAnnotationAdapter implements RequestMapping {
   private final String[] headers;
   private final String[] consumes;
   private final String[] produces;
+  private final String version;
 
   public RequestMappingAnnotationAdapter(AnnotationMirror annotationElement, RequestMethod[] method) {
     this.method = method;
@@ -34,6 +35,7 @@ public class RequestMappingAnnotationAdapter implements RequestMapping {
     String[] headers = {};
     String[] consumes = {};
     String[] produces = {};
+    String version = "";
 
     Map<? extends ExecutableElement, ? extends AnnotationValue> elementValues = annotationElement.getElementValues();
     for (Map.Entry<? extends ExecutableElement, ? extends AnnotationValue> entry : elementValues.entrySet()) {
@@ -41,6 +43,12 @@ public class RequestMappingAnnotationAdapter implements RequestMapping {
         Object elementValue = entry.getValue().getValue();
         if (elementValue instanceof String) {
           name = (String) elementValue;
+        }
+      }
+      if (entry.getKey().getSimpleName().contentEquals("version")) {
+        Object elementValue = entry.getValue().getValue();
+        if (elementValue instanceof String) {
+          version = (String) elementValue;
         }
       }
       if (entry.getKey().getSimpleName().contentEquals("value")) {
@@ -112,6 +120,7 @@ public class RequestMappingAnnotationAdapter implements RequestMapping {
     this.headers = headers;
     this.consumes = consumes;
     this.produces = produces;
+    this.version = version;
   }
 
   @Override
@@ -152,6 +161,11 @@ public class RequestMappingAnnotationAdapter implements RequestMapping {
   @Override
   public String[] produces() {
     return this.produces;
+  }
+
+  @Override
+  public String version() {
+    return this.version;
   }
 
   @Override

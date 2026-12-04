@@ -92,6 +92,8 @@
     <dependency>
       <groupId>com.google.guava</groupId>
       <artifactId>guava</artifactId>
+      <!--only TestDocsModule uses it-->
+      <scope>test</scope>
     </dependency>
 
     <dependency>

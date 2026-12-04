@@ -16,7 +16,7 @@
   <properties>
     <!-- Spring -->
     <spring-io-platform.version>2.0.8.RELEASE</spring-io-platform.version>
-    <spring-framework.version>5.3.18</spring-framework.version>
+    <spring-framework.version>7.1.0</spring-framework.version>
     <persistence-api.version>1.0.2</persistence-api.version>
   </properties>
 
@@ -45,6 +45,18 @@
 
   <dependencyManagement>
     <dependencies>
+      <!-- enunciate-parent manages spring-web and spring-context at the version Enunciate itself builds against, -->
+      <!-- and inherited management beats imported BOMs; pin them back to this example's Spring version. -->
+      <dependency>
+        <groupId>org.springframework</groupId>
+        <artifactId>spring-web</artifactId>
+        <version>${spring-framework.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework</groupId>
+        <artifactId>spring-context</artifactId>
+        <version>${spring-framework.version}</version>
+      </dependency>
       <!-- Import the Spring Framework BOM first so its versions take precedence over the -->
       <!-- older Spring IO Platform BOM below for CVE-2022-22965 (Spring4Shell) remediation -->
       <dependency>
