@@ -45,8 +45,9 @@ import java.util.*;
 public class JacksonModule extends BasicProviderModule implements TypeDetectingModule, MediaTypeDefinitionModule, ApiRegistryProviderModule, ApiFeatureProviderModule {
 
   private DataTypeDetectionStrategy defaultDataTypeDetectionStrategy;
-  private boolean jacksonDetected = false;
-  private boolean jaxbSupportDetected = false;
+  //set from internal(ClassFile), which the classpath scan calls from multiple threads: only ever set these to true.
+  private volatile boolean jacksonDetected = false;
+  private volatile boolean jaxbSupportDetected = false;
   private EnunciateJacksonContext jacksonContext;
 
   @Override
@@ -294,10 +295,15 @@ public class JacksonModule extends BasicProviderModule implements TypeDetectingM
   @Override
   public boolean internal(ClassFile classFile) {
     String classname = classFile.getName();
-    this.jacksonDetected |= com.fasterxml.jackson.databind.ObjectMapper.class.getName().equals(classname);
-    this.jacksonDetected |= tools.jackson.databind.ObjectMapper.class.getName().equals(classname);
-    this.jaxbSupportDetected |= "com.fasterxml.jackson.module.jakarta.xmlbind.JakartaXmlBindAnnotationIntrospector".equals(classname);
-    this.jaxbSupportDetected |= "tools.jackson.module.jakarta.xmlbind.JakartaXmlBindAnnotationIntrospector".equals(classname);
+    // Not 'flag |= ...': that writes false for every other class, and a concurrent write of false can undo a true.
+    if (com.fasterxml.jackson.databind.ObjectMapper.class.getName().equals(classname)
+      || tools.jackson.databind.ObjectMapper.class.getName().equals(classname)) {
+      this.jacksonDetected = true;
+    }
+    if ("com.fasterxml.jackson.module.jakarta.xmlbind.JakartaXmlBindAnnotationIntrospector".equals(classname)
+      || "tools.jackson.module.jakarta.xmlbind.JakartaXmlBindAnnotationIntrospector".equals(classname)) {
+      this.jaxbSupportDetected = true;
+    }
     return classname.startsWith("com.fasterxml.jackson");
   }
 
