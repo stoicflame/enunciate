@@ -47,6 +47,7 @@ import org.codehaus.plexus.util.IOUtil;
 import org.codehaus.plexus.util.xml.pull.XmlPullParserException;
 
 import java.io.*;
+import java.nio.file.Files;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -421,7 +422,7 @@ public class DeployArtifactBaseMojo extends AbstractMojo implements Contextualiz
     throws MojoExecutionException {
     FileWriter fw = null;
     try {
-      File tempFile = File.createTempFile("mvninstall", ".pom");
+      File tempFile = Files.createTempFile("mvninstall", ".pom").toFile();
       tempFile.deleteOnExit();
 
 

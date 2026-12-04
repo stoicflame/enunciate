@@ -37,6 +37,7 @@ import java.io.*;
 import java.net.*;
 import java.nio.channels.FileChannel;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.*;
 import java.util.jar.JarOutputStream;
 import java.util.jar.Manifest;
@@ -278,15 +279,13 @@ public class Enunciate implements Runnable {
    * @return A temporary directory.
    */
   public File createTempDir() throws IOException {
-    final double random = Math.random() * 10000; //this random name is applied to avoid an "access denied" error on windows.
     File scratchDir = this.buildDir;
     if (scratchDir != null && !scratchDir.exists()) {
       scratchDir.mkdirs();
     }
 
-    final File tempDir = File.createTempFile("enunciate" + (int) random, "", scratchDir);
-    tempDir.delete();
-    tempDir.mkdirs();
+    //created atomically with owner-only permissions, so it can't be hijacked when the scratch dir is shared (e.g. the system temp dir).
+    final File tempDir = (scratchDir == null ? Files.createTempDirectory("enunciate") : Files.createTempDirectory(scratchDir.toPath(), "enunciate")).toFile();
 
     getLogger().debug("Created directory %s", tempDir);
 
@@ -301,13 +300,13 @@ public class Enunciate implements Runnable {
    * @return The temp file.
    */
   public File createTempFile(String baseName, String suffix) throws IOException {
-    final double random = Math.random() * 10000; //this random name is applied to avoid an "access denied" error on windows.
     File scratchDir = this.buildDir;
     if (scratchDir != null && !scratchDir.exists()) {
       scratchDir.mkdirs();
     }
 
-    return File.createTempFile(baseName + (int) random, suffix, scratchDir);
+    //created with owner-only permissions, so it isn't readable by other users when the scratch dir is shared (e.g. the system temp dir).
+    return (scratchDir == null ? Files.createTempFile(baseName, suffix) : Files.createTempFile(scratchDir.toPath(), baseName, suffix)).toFile();
   }
 
   /**

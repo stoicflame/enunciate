@@ -23,6 +23,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.URI;
 import java.net.URL;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -152,10 +153,10 @@ public class EnunciateTest {
     options = Arrays.asList("-d", outputDir3.getAbsolutePath());
     assertTrue(compiler.getTask(null, null, null, options, null, Collections.singletonList(source3)).call());
 
-    File jar1 = File.createTempFile("EnunciateTest", ".jar");
+    File jar1 = Files.createTempFile("EnunciateTest", ".jar").toFile();
     jar(jar1, outputDir1);
 
-    File jar2 = File.createTempFile("EnunciateTest", ".jar");
+    File jar2 = Files.createTempFile("EnunciateTest", ".jar").toFile();
     jar(jar2, outputDir2);
 
     return Arrays.asList(jar1.toURI().toURL(), jar2.toURI().toURL(), outputDir3.toURI().toURL());
@@ -207,11 +208,7 @@ public class EnunciateTest {
   }
 
   private File createTempDir() throws IOException {
-    final double random = Math.random() * 10000; //this random name is applied to avoid an "access denied" error on windows.
-    final File tempDir = File.createTempFile("EnunciateTest" + (int) random, "");
-    tempDir.delete();
-    tempDir.mkdirs();
-    return tempDir;
+    return Files.createTempDirectory("EnunciateTest").toFile();
   }
 
   private static class TestModule implements EnunciateModule, DependingModuleAwareModule, DependencySpec, TypeDetectingModule {
