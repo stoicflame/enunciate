@@ -414,9 +414,9 @@ Recommended configuration in settings.xml:
             <configuration>
               <skip>${skipTests}</skip>
               <container>
-                <containerId>tomcat10x</containerId>
+                <containerId>tomcat11x</containerId>
                 <zipUrlInstaller>
-                  <url>https://repo.maven.apache.org/maven2/org/apache/tomcat/tomcat/10.1.13/tomcat-10.1.13.zip</url>
+                  <url>https://repo.maven.apache.org/maven2/org/apache/tomcat/tomcat/11.0.29/tomcat-11.0.29.zip</url>
                   <extractDir>${basedir}/cargo-installs</extractDir>
                 </zipUrlInstaller>
                 <append>false</append>
