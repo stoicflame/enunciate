@@ -340,7 +340,7 @@ Recommended configuration in settings.xml:
                 <id>compile-obj-c</id>
                 <phase>test-compile</phase>
                 <configuration>
-                  <tasks>
+                  <target>
                     <property name="gcc.executable" value="${gcc.executable}"/>
                     <property name="libxml.config.executable" value="${libxml.config.executable}"/>
                     <property name="project.build.directory" value="${project.build.directory}"/>
@@ -348,7 +348,7 @@ Recommended configuration in settings.xml:
                     <ant antfile="${basedir}/gcc-compile.xml">
                       <target name="gcc"/>
                     </ant>
-                  </tasks>
+                  </target>
                 </configuration>
                 <goals>
                   <goal>run</goal>
