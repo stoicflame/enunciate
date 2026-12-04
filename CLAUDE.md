@@ -19,7 +19,7 @@ can lag behind the wiki.
 
 ## Build
 
-Requires JDK 17 (enforced by `maven-enforcer-plugin`) and Maven 3.8.1+.
+Requires JDK 17 (enforced by `maven-enforcer-plugin`) and Maven 3.9+ (raised from 3.8.1 in 2.21.0; enforced by the same rule).
 
 ```
 export JAVA_HOME=/path/to/jdk17
