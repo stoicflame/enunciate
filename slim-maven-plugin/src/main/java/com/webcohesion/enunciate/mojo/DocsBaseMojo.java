@@ -171,8 +171,36 @@ public class DocsBaseMojo extends ConfigMojo implements MavenReport {
     return true;
   }
 
+  /**
+   * Whether the MavenReport API we're running against (the site plugin's copy, which shadows ours) is the Doxia 2 one,
+   * i.e. declares generate(org.apache.maven.doxia.sink.Sink, Locale). Doxia 1 (maven-reporting-api 3.x, used by
+   * maven-site-plugin before 3.20.0) declares only generate(org.codehaus.doxia.sink.Sink, Locale).
+   *
+   * @return Whether the reporting API is the Doxia 2 one.
+   */
+  static boolean isDoxia2ReportingApi() {
+    try {
+      MavenReport.class.getMethod("generate", Sink.class, Locale.class);
+      return true;
+    }
+    catch (NoSuchMethodException e) {
+      return false;
+    }
+  }
+
   public boolean canGenerateReport() {
     if (this.skipEnunciate) {
+      return false;
+    }
+
+    if (!isDoxia2ReportingApi()) {
+      // The site plugin would call the Doxia 1 generate(org.codehaus.doxia.sink.Sink, Locale), which this report no
+      // longer implements. It catches the resulting AbstractMethodError and skips the report with only a warning,
+      // so say plainly why the docs are missing instead.
+      getLog().error("[ENUNCIATE] The Enunciate docs report requires maven-site-plugin 3.21.0 or later (Doxia 2), "
+        + "but this site plugin uses the older Doxia 1 reporting API. The \"" + this.reportName + "\" report will "
+        + "NOT be generated. Pin maven-site-plugin to 3.21.0+ in <pluginManagement>, or build with Maven 3.10+ "
+        + "(which defaults to a Doxia 2 site plugin).");
       return false;
     }
 
