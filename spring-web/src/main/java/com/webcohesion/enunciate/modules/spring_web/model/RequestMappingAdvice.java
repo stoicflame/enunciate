@@ -31,7 +31,6 @@ import com.webcohesion.enunciate.modules.spring_web.model.util.ReturnWrappedDocC
 import com.webcohesion.enunciate.util.AnnotationUtils;
 import com.webcohesion.enunciate.util.JAXDocletUtil;
 import com.webcohesion.enunciate.util.TypeHintUtils;
-import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -40,7 +39,6 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import javax.lang.model.element.ExecutableElement;
 import javax.lang.model.element.VariableElement;
 import javax.lang.model.type.TypeMirror;
-import java.lang.annotation.IncompleteAnnotationException;
 import java.util.*;
 import java.util.concurrent.Callable;
 import java.util.regex.Pattern;
@@ -177,17 +175,8 @@ public class RequestMappingAdvice extends DecoratedExecutableElement {
 
     ResponseStatus responseStatus = getAnnotation(ResponseStatus.class);
     if (responseStatus != null) {
-      HttpStatus code = responseStatus.value();
-      if (code == HttpStatus.INTERNAL_SERVER_ERROR) {
-        try {
-          code = responseStatus.code();
-        }
-        catch (IncompleteAnnotationException e) {
-          //fall through; 'responseStatus.code' was added in 4.2.
-        }
-      }
       ResponseCode rc = new ResponseCode(requestMapping);
-      rc.setCode(code.value());
+      rc.setCode(ResponseStatusCodes.getStatusCode(responseStatus));
       String reason = responseStatus.reason();
       if (!reason.isEmpty()) {
         rc.setCondition(reason);
